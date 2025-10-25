@@ -1,0 +1,26 @@
+@if (service.selectedProduct()) {
+    <section class="fixed inset-0 flex justify-center items-center z-10 bg-black/50 backdrop-blur-md" (click)="service.clearProduct()">
+
+        <div class="w-1/2 h-1/2 bg-violet-300 cursor-pointer shadow-2xl rounded-2xl grid grid-cols-2 p-5">
+            <button 
+            (click)="service.clearProduct()" 
+            class="absolute top-2 right-2 p-2 rounded-full hover:bg-violet-400"
+        >
+            ×
+        </button>
+
+            <div class="space-y-3 flex flex-col justify-center items-center">
+                <img [src]="service.selectedProduct()?.url" [alt]="service.selectedProduct()?.title" class="">
+                <h3 class="text-lg font-semibold">{{service.selectedProduct()?.prix}}</h3>
+                <ng-icon name="" />
+            </div>
+
+            <div class="flex flex-col justify-center">
+                <h2 class="text-xl font-bold mb-2">{{service.selectedProduct()?.title}}</h2>
+                <p class="text-sm">{{service.selectedProduct()?.description}}</p>
+                <button class="relative px-10 py-3 bg-violet-500 rounded-2xl shadow-lg -bottom-40 -left-20">Ajouter Au Panier</button>
+            </div>
+            
+        </div>
+    </section>
+}

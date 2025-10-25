@@ -1,0 +1,25 @@
+<app-navbar></app-navbar>
+<section class="grid grid-cols-4 gap-x-10 mx-20 my-20">
+    @for (tab of tabcats; track $index) {
+
+        @for (prod of tab.subCategories; track $index) {
+
+            @if (prod.name==cat()) {
+
+                @for (item of prod.products; track $index) {
+    
+                    <div class="flex flex-col relative transition-transform group  duration-200 hover:-translate-y-10 cursor-pointer justify-center items-center py-10 mx-5 w-sm bg-white my-5 shadow-xl rounded-xl" >
+                        
+                            <img [src]="item.url" width="300" height="300" loading="lazy" class="w-[300px] h-[300px]"/>
+                            <h3 class="py-5 font-bold text-2xl">{{item.title}}</h3>
+                            <p class="text-xl mb-9">{{item.prix}} DT</p>
+                            <button (click)="inspectProduct(item)" class="bg-violet-400 text-lg py-2 mb-3 px-15 hidden absolute cursor-pointer bottom-0 rounded-2xl border-2 shadow-xl border-white group-hover:block">inspecter</button>
+                    </div>
+                    
+                }
+            }
+
+        }
+    }
+    <app-inspecter></app-inspecter>
+</section>

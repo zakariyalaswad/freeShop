@@ -1,0 +1,45 @@
+<header>
+    <nav
+        class="text-xl bg-violet-400 md:w-full min-h-12 border-b-3 border-b-white flex gap-3 justify-between items-center px-10">
+        <div class="">
+            <ul>
+                <li class="cursor-pointer text-5xl"><a routerLink=""><ng-icon name="lucideStore"></ng-icon></a></li>
+            </ul>
+        </div>
+        <div>
+            <ul class="flex justify-center items-center flex-row gap-8 overflow-x-auto w-200">
+                @for(tab of tabcats ; track $index){
+                <li><a [routerLink]="['/categorie',tab.cat]">{{tab.cat}}</a>
+                </li>
+                }
+            </ul>
+        </div>
+        <div class="">
+            <ul class="flex justify-center items-center flex-row gap-3">
+                <li><input
+                        class="bg-gray-400 border-2 border-r-0 border-white px-3 rounded-l-3xl h-10 -mr-3 outline-none"
+                        type="text" /></li>
+                <li><button
+                        class="bg-gray-500 border-2 border-l-0 border-white px-3 cursor-pointer rounded-r-3xl h-10 text-white ">Search</button>
+                </li>
+                <li>
+                    <a routerLink="/panier">
+                        <ng-icon name="lucideShoppingCart" class="text-4xl cursor-pointer"/>
+                    </a>
+                </li>
+                <li [className]="islogin ? 'flex' : 'hidden'" class="cursor-pointer m-5">
+                    <a routerLink="/profil"><ng-icon class="text-4xl mr-20 ml-10"
+                            [name]="isadmin?'lucideShieldUser':'lucideUser'" /></a>
+                </li>
+                <li [className]="!islogin ? 'flex' : 'hidden'"><a routerLink="/connexion"><button
+                            class="bg-white pt-1 pb-2 pl-3 pr-3 cursor-pointer rounded-3xl text-violet-700">
+                            Connexion</button></a></li>
+                <li [className]="!islogin ? 'flex' : 'hidden'"><a routerLink="/inscription"><button
+                            class="bg-white pt-1 pb-2 pl-3 pr-3 cursor-pointer rounded-3xl text-violet-700">
+                            Inscription</button></a></li>
+
+
+            </ul>
+        </div>
+    </nav>
+</header>

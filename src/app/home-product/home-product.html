@@ -1,0 +1,15 @@
+<section class="absolute -z-1 ">
+	@for(tab of tabcats ;track $index){
+	<h3 class="relative p-4 ml-120 ">{{ tab.cat }}</h3>
+	<div class="relative flex gap-4 p-4 ml-110 max-w-[calc(100vw-500px)] w-full overflow-x-auto scroll-auto">
+		@for(card of tab.subCategories[0].products ;track $index){
+		<div
+			class="min-w-[200px] h-80 overflow-y-hidden min-h-[200px] flex justify-center flex-col w-sm bg-white rounded-lg shadow-lg p-4 transform transition-transform duration-300 hover:scale-110 hover:shadow-2xl cursor-pointer overflow-hidden ">
+			<img [src]="card.url" loading="lazy" class=" w-full transition-transform duration-300 hover:scale-170 cursor-zoom-in" />
+			<h3 class="text-lg font-bold mb-2 whitespace-nowrap">{{ card.title }}</h3>
+			<p class="line-clamp-4">{{ card.description }}</p>
+		</div>
+		} 
+	</div>
+	}
+</section>

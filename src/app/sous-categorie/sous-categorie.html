@@ -1,0 +1,17 @@
+<app-navbar></app-navbar>>
+<section>
+    @for (tab of tabcat; track $index) {
+        @if (tab.cat==cat()) {
+            @for (item of tab.subCategories; track $index) {
+                <a [routerLink]="['/categorie',tab.cat,item.name]">
+                    <div class="">
+                        <img [src]='item.products[0].url' alt="item.name" loading="lazy">
+                        <h1>{{item.name}}</h1>
+                    </div>
+                </a>
+            }
+
+        }
+    }
+</section>
+    

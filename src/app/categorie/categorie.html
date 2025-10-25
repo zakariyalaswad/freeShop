@@ -1,0 +1,18 @@
+<aside class=" absolute w-sm bg-white text-xl mt-20 shadow-xl rounded-xl max-w-100">
+    @for(tab of tabcats ;track $index){
+        <div class=" relative group ">
+            <div class=" flex justify-between items-center cursor-pointer mx-5 py-5">
+                <button class="">{{tab.cat}}</button>
+                <span class="transition-transform duration-200 group-hover:translate-x-2">
+                <ng-icon name="lucideChevronsRight"/>
+                </span>
+            </div>
+            <div class=" hidden absolute left-full top-0 w-50 bg-white border rounded-lg shadow-lg group-hover:block z-5">
+            @for(opt of tab.subCategories ;track $index){
+                    <a [routerLink]="['categorie/',tab.cat,opt.name]" class="block px-5 py-2 hover:bg-gray-100">{{opt.name}}</a>
+                }
+            </div> 
+        </div>
+    }
+</aside>
+
