@@ -4,6 +4,7 @@ import { LucideAngularModule } from 'lucide-angular';
 import { NgIcon, provideIcons } from "@ng-icons/core";
 import { ServiceCats,TabCat } from '../service-cats';
 import { lucideShieldUser, lucideUser, lucideStore, lucideShoppingCart } from '@ng-icons/lucide';
+import { Service } from '../service/service';
 
 
 @Component({
@@ -22,10 +23,9 @@ import { lucideShieldUser, lucideUser, lucideStore, lucideShoppingCart } from '@
   ]
 })
 export class Navbar implements OnInit {
-  isadmin:boolean=true;
-  islogin:boolean=true;
+  isadmin:boolean=false;
   tabcats:TabCat[]=[]
-  constructor(private serviceCats:ServiceCats){}
+  constructor(private serviceCats:ServiceCats,public service:Service){}
   ngOnInit(){
     this.tabcats=this.serviceCats.getTabCats();
   }

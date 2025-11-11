@@ -1,13 +1,11 @@
-import { Component } from '@angular/core';
-import { RouterLink } from "@angular/router";
+import { Component, inject, OnInit } from '@angular/core';
 
 @Component({
-  selector: 'app-panier',
-  standalone:true,
-  imports: [RouterLink],
+  selector: 'app-ajout-prod',
+  imports: [],
   templateUrl: './panier.html',
-  styleUrl: './panier.css'
+  styleUrl: './panier.css',
 })
-export class Panier {
-
+export class Panier{
+  
 }

@@ -1,6 +1,4 @@
-import { Injectable, isStandalone, signal } from '@angular/core';
-import { Component } from 'lucide-angular';
-import { url } from 'node:inspector';
+import { Injectable, signal } from '@angular/core';
 
 export interface Product {
 	url: string;

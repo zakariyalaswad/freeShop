@@ -1,6 +1,4 @@
 import { Routes } from '@angular/router';
-import { Panier } from './panier/panier';
-
 export const routes: Routes = [
     {
         path: '',

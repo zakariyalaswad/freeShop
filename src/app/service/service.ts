@@ -18,4 +18,5 @@ export class Service {
   clearProduct() {
     this.selectedProduct.set(null);
   }
+  public login=signal<boolean>(false);
 }

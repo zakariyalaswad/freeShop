@@ -27,14 +27,14 @@
                         <ng-icon name="lucideShoppingCart" class="text-4xl cursor-pointer"/>
                     </a>
                 </li>
-                <li [className]="islogin ? 'flex' : 'hidden'" class="cursor-pointer m-5">
+                <li [className]="service.login() ? 'flex' : 'hidden'" class="cursor-pointer m-5">
                     <a routerLink="/profil"><ng-icon class="text-4xl mr-20 ml-10"
                             [name]="isadmin?'lucideShieldUser':'lucideUser'" /></a>
                 </li>
-                <li [className]="!islogin ? 'flex' : 'hidden'"><a routerLink="/connexion"><button
+                <li [className]="!service.login() ? 'flex' : 'hidden'"><a routerLink="/connexion"><button
                             class="bg-white pt-1 pb-2 pl-3 pr-3 cursor-pointer rounded-3xl text-violet-700">
                             Connexion</button></a></li>
-                <li [className]="!islogin ? 'flex' : 'hidden'"><a routerLink="/inscription"><button
+                <li [className]="!service.login() ? 'flex' : 'hidden'"><a routerLink="/inscription"><button
                             class="bg-white pt-1 pb-2 pl-3 pr-3 cursor-pointer rounded-3xl text-violet-700">
                             Inscription</button></a></li>
 
